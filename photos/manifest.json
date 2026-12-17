@@ -1,5 +1,3 @@
 {
-  "photos": [
-    { "src": "/photos/test1.png", "title": "测试照片" }
-  ]
+  "photos": []
 }

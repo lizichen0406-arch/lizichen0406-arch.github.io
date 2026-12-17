@@ -27,7 +27,8 @@
     var input = document.querySelector('input#photos');
     if (!input) return;
 
-    var dt = new DataTransfer();
+    var dt;
+    try { dt = new DataTransfer(); } catch (e) { return; } /* 老版本手机浏览器不支持时安静跳过 */
     for (var i = 0; i < list.length; i++) {
       var item = list[i];
       try {
@@ -41,9 +42,11 @@
     }
     if (!dt.files.length) return;
 
-    input.files = dt.files;
-    input.dispatchEvent(new Event('input', { bubbles: true }));
-    input.dispatchEvent(new Event('change', { bubbles: true }));
+    try {
+      input.files = dt.files;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    } catch (e) { /* 不支持时保持默认示例照片 */ }
   }
 
   function start() {
