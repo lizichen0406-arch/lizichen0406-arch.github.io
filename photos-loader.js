@@ -8,9 +8,8 @@
   }
 
   function withExt(title, blob) {
-    var t = type => (String(type || '').split('/')[1] || 'jpg').replace('jpeg', 'jpg');
-    var ext = t(blob.type);
-    return /\.(jpg|jpeg|png|webp)$/i.test(title) ? title : title + '.' + ext;
+    /* 页面用文件名当照片标题，所以文件名直接用标题，不带扩展名 */
+    return String(title).trim() || '我的照片';
   }
 
   async function load() {
