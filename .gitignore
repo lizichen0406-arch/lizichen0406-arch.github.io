@@ -1,0 +1,7 @@
+# 本地运行状态
+.server.json
+.server.log
+
+# 备份与临时文件
+*.bak
+*.tmp
